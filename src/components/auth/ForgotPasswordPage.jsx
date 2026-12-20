@@ -20,6 +20,8 @@ export function ForgotPasswordPage() {
       await supabase.auth.resetPasswordForEmail(email, {
         redirectTo: `${window.location.origin}/reset-password`,
       });
+      // Keep a record for the ops team; failure here should not block the flow.
+      await supabase.from("password_reset_requests").insert({ email, status: "sent" });
     } catch {
       // Same outcome either way.
     } finally {

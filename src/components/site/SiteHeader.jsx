@@ -100,7 +100,7 @@ export default function SiteHeader() {
             Sign in
           </Link>
           <Link
-            to="/contact"
+            to="/mint"
             className="bevel bg-[#ff6e00] px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#fffaf2] transition-colors hover:bg-[#c6f91f] hover:text-[#4c2b36]"
           >
             Mint USDN
@@ -146,7 +146,7 @@ export default function SiteHeader() {
               Sign in
             </Link>
             <Link
-              to="/contact"
+              to="/mint"
               onClick={() => setOpen(false)}
               className="bg-[#ff6e00] px-5 py-4 text-center font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#fffaf2] transition-colors hover:bg-[#c6f91f] hover:text-[#4c2b36]"
             >

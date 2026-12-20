@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import PageHero from "@/components/site/PageHero";
+import MemeProjects from "@/components/meme/MemeProjects";
 import { ecosystem } from "@/lib/siteData";
 
 export const Route = createFileRoute("/_site/ecosystem")({
@@ -73,6 +74,8 @@ function EcosystemPage() {
         intro="USDN is built for the venues that have to hold it: published reserve terms, monthly attestation, native issuance on the networks you settle on and direct redemption with the issuer."
         meta={["Design partners onboarding", "Mint fee 0.00%", "Settlement T+0"]}
       />
+
+      <MemeProjects />
 
       {/* Integration Steps */}
       <section className="relative border-b border-[#8d6346]/40 bg-[#4c2b36]">

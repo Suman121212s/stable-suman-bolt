@@ -1,4 +1,4 @@
-import { Lock, Mail, UserPlus } from "lucide-react";
+import { Lock, Mail, User, UserPlus } from "lucide-react";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { AuthLayout } from "@/components/auth/AuthLayout";
@@ -41,6 +41,7 @@ function PasswordRequirements({ password }) {
 
 export function RegisterPage() {
   const [email, setEmail] = useState("");
+  const [fullName, setFullName] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [step, setStep] = useState("form");
@@ -59,11 +60,28 @@ export function RegisterPage() {
       return;
     }
     setBusy(true);
-    const { error: err } = await supabase.auth.signUp({ email, password });
+    const { data, error: err } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { full_name: fullName.trim() } },
+    });
     setBusy(false);
     if (err) {
       setError(err.message || "Registration failed");
       return;
+    }
+    // Confirmation may be off; save the profile row whenever we have a user.
+    if (data?.user) {
+      const { error: profileError } = await supabase.from("profiles").insert({
+        id: data.user.id,
+        email,
+        full_name: fullName.trim() || null,
+      });
+      if (profileError && profileError.code !== "23505") {
+        setError(profileError.message || "Account created, but we could not save your profile.");
+        setBusy(false);
+        return;
+      }
     }
     setStep("check_email");
   }
@@ -93,6 +111,28 @@ export function RegisterPage() {
     <AuthLayout icon={UserPlus} title="Create your account" subtitle="Sign up to get started">
       <AuthError>{error}</AuthError>
       <form onSubmit={register} className="space-y-5">
+        <div className="space-y-2">
+          <Label htmlFor="register-name" className={LABEL}>
+            Full name
+          </Label>
+          <div className="relative">
+            <User
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#ff6e00]"
+              aria-hidden="true"
+            />
+            <Input
+              id="register-name"
+              type="text"
+              autoComplete="name"
+              placeholder="Alex Moreau"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              className={FIELD}
+              disabled={busy}
+            />
+          </div>
+        </div>
+
         <div className="space-y-2">
           <Label htmlFor="register-email" className={LABEL}>
             Email
