@@ -264,6 +264,7 @@ function MintPage() {
                       <select id="mint-stablecoin" className={`${FIELD} appearance-none pr-10`} value={form.stablecoin} onChange={set("stablecoin")}>
                         <option value="USDT" className="bg-[#2e1820] text-[#fffaf2]">USDT</option>
                         <option value="USDC" className="bg-[#2e1820] text-[#fffaf2]">USDC</option>
+                        <option value="USDN" className="bg-[#2e1820] text-[#fffaf2]">USDN</option>
                       </select>
                       <ChevronDown aria-hidden className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#ff6e00]" />
                     </div>
