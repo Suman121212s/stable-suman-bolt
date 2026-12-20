@@ -35,7 +35,7 @@ const EMPTY = {
   future: "",
   team_name: "",
   team_info: "",
-  funding_goal_usdn: "20000",
+  funding_goal_usdn: "5000",
   email: "",
 };
 
