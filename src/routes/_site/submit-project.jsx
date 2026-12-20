@@ -72,7 +72,7 @@ function SubmitProjectPage() {
     }
     const goal = Number(form.funding_goal_usdn);
     if (!Number.isFinite(goal) || goal < 20000 || goal > 100000) {
-      setError("Requested USDN backing must be between 20,000 and 100,000.");
+      setError("Requested USDN backing must be between 5,000 and 100,000.");
       return;
     }
     setState("sending");
@@ -149,7 +149,7 @@ function SubmitProjectPage() {
           <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#e6d5c3]">
             Tell us everything a listing would need — the same detail a coin listing site asks
             for. Our team reviews the project website, socials, tokenomics and team, then decides
-            on USDN liquidity backing between 20,000 and 100,000 USDN.
+            on USDN liquidity backing between 5,000 and 100,000 USDN.
           </p>
         </div>
       </section>
@@ -239,7 +239,7 @@ function SubmitProjectPage() {
               <textarea id="sp-team-info" rows={3} className={`${FIELD} resize-none`} value={form.team_info} onChange={set("team_info")} placeholder="Who is building this? Prior projects, doxxed or pseudonymous…" />
             </Field>
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field id="sp-goal" label="Requested USDN backing (20,000 – 100,000)" required>
+              <Field id="sp-goal" label="Requested USDN backing (5,000 – 100,000)" required>
                 <input id="sp-goal" type="number" min="20000" max="100000" step="1000" className={FIELD} value={form.funding_goal_usdn} onChange={set("funding_goal_usdn")} required />
               </Field>
               <Field id="sp-email" label="Your contact email" required>
